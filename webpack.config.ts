@@ -1,6 +1,7 @@
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+import HtmlWebpackPlugin from 'html-webpack-plugin'
+import type { Configuration } from 'webpack'
 
-module.exports = () => ({
+export default (): Configuration => ({
   mode: 'production',
   devtool: false,
   entry: './src/renderer.tsx',
