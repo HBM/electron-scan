@@ -17,7 +17,7 @@ import StarBorderIcon from '@mui/icons-material/StarBorder'
 import SettingsIcon from '@mui/icons-material/Settings'
 import WifiIcon from '@mui/icons-material/Wifi'
 import LanIcon from '@mui/icons-material/Lan'
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline'
+import HelpOutlineIcon from '@mui/icons-material/HelpOutlineOutlined'
 import type { DeviceParams } from 'Types'
 
 export interface DeviceProps {

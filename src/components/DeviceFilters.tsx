@@ -269,11 +269,15 @@ const DeviceFilters = ({
           >
             {/* Family Filter */}
             <Box sx={{ flex: 1 }}>
-              <Typography fontWeight="medium" gutterBottom variant="subtitle2">
+              <Typography
+                gutterBottom
+                sx={{ fontWeight: 'medium' }}
+                variant="subtitle2"
+              >
                 Family Type
               </Typography>
               <FormGroup>
-                <Stack direction="row" flexWrap="wrap" spacing={1}>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
                   {availableFamilies.map((family) => (
                     <FormControlLabel
                       control={
@@ -325,9 +329,8 @@ const DeviceFilters = ({
           {/* Network Filter */}
           <Box sx={{ mt: 3 }}>
             <Typography
-              fontWeight="medium"
               gutterBottom
-              sx={{ mt: 1 }}
+              sx={{ fontWeight: 'medium', mt: 1 }}
               variant="subtitle2"
             >
               Network

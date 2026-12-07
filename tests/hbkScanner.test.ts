@@ -1,9 +1,10 @@
 import { HBKScanner } from '../src/HbkScanner'
 import { HBKDEVICE } from '../src/Types'
 import dgram from 'dgram'
+import { beforeEach, describe, expect, test, vi, type Mocked } from 'vitest'
 
 // Access to mocked sockets
-const mockDgram = dgram as jest.Mocked<typeof dgram> & {
+const mockDgram = dgram as Mocked<typeof dgram> & {
   __getMockSockets: () => Record<string, any>
 }
 
@@ -12,8 +13,8 @@ describe('HBKScanner', () => {
   let mockSockets: Record<string, any>
 
   beforeEach(() => {
-    jest.clearAllMocks()
-    jest.resetModules()
+    vi.clearAllMocks()
+    vi.resetModules()
     scanner = new HBKScanner()
     mockSockets = mockDgram.__getMockSockets()
   })
@@ -37,7 +38,10 @@ describe('HBKScanner', () => {
       '0.0.0.0',
       expect.any(Function)
     )
-    expect(sendSocket.addMembership).toHaveBeenCalledWith('239.255.77.77')
+    expect(sendSocket.addMembership).toHaveBeenCalledWith(
+      '239.255.77.77',
+      expect.any(String)
+    )
   })
 
   test('should start scanning and listen for messages', () => {
@@ -56,11 +60,14 @@ describe('HBKScanner', () => {
       '0.0.0.0',
       expect.any(Function)
     )
-    expect(scanSocket.addMembership).toHaveBeenCalledWith('239.255.77.76')
+    expect(scanSocket.addMembership).toHaveBeenCalledWith(
+      '239.255.77.76',
+      expect.any(String)
+    )
     expect(scanSocket.on).toHaveBeenCalledWith('message', expect.any(Function))
 
     // Test message handling
-    const deviceListener = jest.fn()
+    const deviceListener = vi.fn()
     scanner.addListener(HBKDEVICE, deviceListener)
 
     // Message receiving simulation
@@ -82,8 +89,8 @@ describe('HBKScanner', () => {
   })
 
   test('should send configuration messages', () => {
-    jest.clearAllMocks()
-    jest.resetModules()
+    vi.clearAllMocks()
+    vi.resetModules()
     const configScanner = new HBKScanner()
 
     const freshSockets = mockDgram.__getMockSockets()
@@ -164,7 +171,7 @@ describe('HBKScanner', () => {
     const scanSocket = mockSockets[socketKeys[socketKeys.length - 1]]
 
     // Set up error listener
-    const errorListener = jest.fn()
+    const errorListener = vi.fn()
     scanner.addListener('error', errorListener)
 
     // Simulate receiving invalid JSON
