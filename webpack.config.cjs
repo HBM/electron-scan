@@ -1,5 +1,6 @@
-import HtmlWebpackPlugin from 'html-webpack-plugin'
-export default () => ({
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+
+module.exports = () => ({
   mode: 'production',
   devtool: false,
   entry: './src/renderer.tsx',
@@ -7,14 +8,7 @@ export default () => ({
   module: {
     rules: [
       {
-        test: /\.tsx$/,
-        use: {
-          loader: 'esbuild-loader'
-        },
-        exclude: /node_modules/
-      },
-      {
-        test: /\.ts$/,
+        test: /\.tsx?$/,
         use: {
           loader: 'esbuild-loader'
         },

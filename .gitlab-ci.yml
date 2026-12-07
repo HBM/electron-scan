@@ -1,5 +1,5 @@
 default:
-  image: node:20.8.1
+  image: node:24
 
 variables:
   GITLAB_TOKEN: $WEB_TOKEN
