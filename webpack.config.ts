@@ -9,22 +9,14 @@ export default () => ({
       {
         test: /\.tsx$/,
         use: {
-          loader: 'esbuild-loader',
-          options: {
-            loader: 'tsx',
-            target: 'es2020'
-          }
+          loader: 'esbuild-loader'
         },
         exclude: /node_modules/
       },
       {
         test: /\.ts$/,
         use: {
-          loader: 'esbuild-loader',
-          options: {
-            loader: 'ts',
-            target: 'es2020'
-          }
+          loader: 'esbuild-loader'
         },
         exclude: /node_modules/
       }
