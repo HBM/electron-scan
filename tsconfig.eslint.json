@@ -5,6 +5,6 @@
     "examples/**/*",
     "eslint.config.mjs",
     ".prettierrc.js",
-    "jest.config.mjs"
+    "vitest.config.mts"
   ]
 }

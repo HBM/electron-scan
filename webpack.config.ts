@@ -7,8 +7,25 @@ export default () => ({
   module: {
     rules: [
       {
-        test: /\.tsx?$/,
-        use: 'ts-loader',
+        test: /\.tsx$/,
+        use: {
+          loader: 'esbuild-loader',
+          options: {
+            loader: 'tsx',
+            target: 'es2020'
+          }
+        },
+        exclude: /node_modules/
+      },
+      {
+        test: /\.ts$/,
+        use: {
+          loader: 'esbuild-loader',
+          options: {
+            loader: 'ts',
+            target: 'es2020'
+          }
+        },
         exclude: /node_modules/
       }
     ]

@@ -86,9 +86,9 @@ const DeviceDetails = ({ device }: DeviceDetailsProps): React.JSX.Element => {
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'center'
+              alignItems: 'center',
+              textAlign: 'center'
             }}
-            textAlign="center"
           >
             <Box
               alt={device.params.device.name}

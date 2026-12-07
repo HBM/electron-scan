@@ -90,6 +90,7 @@ dist/
 
 # Vite
 .vite/
+.vitest/
 
 # Electron-Forge
 out/

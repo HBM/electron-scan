@@ -1,32 +1,32 @@
-import { Socket } from 'dgram'
+import { vi } from 'vitest'
 
 // Mocked dgram module
-jest.mock('dgram', () => {
+vi.mock('dgram', () => {
   // Mock sockets
   const mockSockets: Record<string, any> = {}
 
-  return {
-    createSocket: jest.fn().mockImplementation(({ type }) => {
+  const mockedDgram = {
+    createSocket: vi.fn().mockImplementation(({ type }) => {
       // New mock socket
       const socket = {
-        bind: jest.fn((port, address, callback) => {
+        bind: vi.fn((port, address, callback) => {
           if (callback) callback()
           return socket
         }),
-        addMembership: jest.fn(),
-        on: jest.fn((event, handler) => {
+        addMembership: vi.fn(),
+        on: vi.fn((event, handler) => {
           socket.handlers = socket.handlers || {}
           socket.handlers[event] = handler
           return socket
         }),
-        emit: jest.fn((event, ...args) => {
+        emit: vi.fn((event, ...args) => {
           if (socket.handlers && socket.handlers[event]) {
             socket.handlers[event](...args)
           }
           return true
         }),
-        send: jest.fn((data, port, address) => {}),
-        close: jest.fn()
+        send: vi.fn((data, port, address) => {}),
+        close: vi.fn()
       }
 
       // Sockets stored
@@ -38,4 +38,6 @@ jest.mock('dgram', () => {
 
     __getMockSockets: () => mockSockets
   }
+
+  return { ...mockedDgram, default: mockedDgram }
 })
