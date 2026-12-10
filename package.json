@@ -12,7 +12,6 @@
     "ci:stylelint": "stylelint --allow-empty-input \"./**/*.scss\"",
     "ci:type-check": "tsc --noEmit --skipLibCheck ",
     "build": "tsc && webpack",
-    "build-installer": "makensis installer.nsi",
     "watch": "webpack --watch",
     "build:scheme": "typescript-json-schema -o dist/Announcement.json --noExtraProps --required src/Types.ts Announcement",
     "prettier": "prettier --write \"./**/*.{js,jsx,ts,tsx,json,html}\"",
@@ -25,13 +24,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:config": "esbuild examples/configTest.ts --bundle --outfile=build/configTest.cjs --format=cjs --platform=node && node build/configTest.cjs",
-    "start": "npm run build && electron-forge start",
-    "package": "npm run build && electron-forge package",
-    "make": "npm run build && electron-forge make",
-    "publish": "npm run build && electron-forge publish",
+    "start": "npm run build && electron .",
+    "publish": "npm run build && electron-builder --publish always",
     "lint": "npm run eslint && npm run prettier ",
     "ci:lint": "npm run ci:eslint && npm run ci:prettier && npm run ci:stylelint",
-    "postbuild": "node -e \"const fs = require('fs'); const path = require('path'); const copyDir = (src, dst) => { if (!fs.existsSync(dst)) fs.mkdirSync(dst, {recursive: true}); for (const item of fs.readdirSync(src, {withFileTypes: true})) { const srcPath = path.join(src, item.name); const dstPath = path.join(dst, item.name); if (item.isDirectory()) copyDir(srcPath, dstPath); else fs.copyFileSync(srcPath, dstPath); }}; copyDir('src/icons', 'dist/icons'); copyDir('src/assets', 'dist/assets');\""
+    "postbuild": "node -e \"const fs = require('fs'); const path = require('path'); const copyDir = (src, dst) => { if (!fs.existsSync(dst)) fs.mkdirSync(dst, {recursive: true}); for (const item of fs.readdirSync(src, {withFileTypes: true})) { const srcPath = path.join(src, item.name); const dstPath = path.join(dst, item.name); if (item.isDirectory()) copyDir(srcPath, dstPath); else fs.copyFileSync(srcPath, dstPath); }}; copyDir('src/icons', 'dist/icons'); copyDir('src/assets', 'dist/assets');\"",
+    "make:win": "npm run build && electron-builder --win nsis --x64",
+    "make:linux": "npm run build && electron-builder --linux deb",
+    "make:mac": "npm run build && electron-builder --mac zip"
   },
   "browserslist": {
     "production": [
@@ -59,12 +59,6 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@electron-forge/cli": "^8.0.1",
-    "@electron-forge/maker-deb": "^8.0.1",
-    "@electron-forge/maker-zip": "^8.0.1",
-    "@electron-forge/plugin-auto-unpack-natives": "^8.0.1",
-    "@electron-forge/publisher-github": "^8.0.1",
-    "@electron-forge/shared-types": "^8.0.1",
     "@eslint/compat": "^2.1.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.11",
@@ -74,6 +68,7 @@
     "concurrently": "^10.1.0",
     "cross-env-shell": "^7.0.3",
     "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "esbuild-loader": "^4.5.0",
     "esbuild-register": "^3.6.0",
@@ -88,5 +83,64 @@
     "vitest": "^5.1.2",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1"
+  },
+  "homepage": "https://github.com/HBM/electron-scan",
+  "build": {
+    "appId": "com.hbk.devicediscovery",
+    "productName": "HBK Device Discovery",
+    "asar": true,
+    "directories": {
+      "output": "out/make"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "artifactName": "HBK-Device-Discovery-${version}-${os}-${arch}.${ext}",
+    "publish": {
+      "provider": "github",
+      "owner": "HBM",
+      "repo": "electron-scan",
+      "releaseType": "prerelease"
+    },
+    "win": {
+      "icon": "src/assets/hbk-logo.ico",
+      "signtoolOptions": {
+        "sign": "./scripts/sign-windows.js",
+        "signingHashAlgorithms": [
+          "sha256"
+        ]
+      },
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "artifactName": "HBK-Device-Discovery-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "src/assets/hbk-logo.icns",
+      "target": [
+        "zip"
+      ],
+      "identity": null
+    },
+    "linux": {
+      "icon": "src/assets/hbk-logo.png",
+      "target": [
+        "deb"
+      ],
+      "category": "Network",
+      "maintainer": "HBK"
+    }
   }
 }

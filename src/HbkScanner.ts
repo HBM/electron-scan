@@ -44,6 +44,7 @@ export class HBKScanner extends EventEmitter {
   }
 
   startScanning = (): void => {
+    this.stopScanning()
     const sock = dgram.createSocket({ type: 'udp4', reuseAddr: true })
     sock.bind(31416, '0.0.0.0', () => {
       const interfaces = HBKScanner.listAllIPv4Interfaces()
@@ -85,15 +86,16 @@ export class HBKScanner extends EventEmitter {
   }
 
   stopScanning = (): void => {
-    if (this.#socket != null) {
-      try {
-        this.#socket.close()
-      } catch (err) {
-        console.warn('Socket close warning:', err)
-      }
-      this.#socket = undefined
+    const sock = this.#socket
+    this.#socket = undefined
+    if (sock == null) {
+      return
     }
-    // Cleanup code
+    try {
+      sock.close()
+    } catch {
+      // socket was already closed
+    }
   }
 
   addListener<T extends typeof HBKDEVICE | 'error'>(
