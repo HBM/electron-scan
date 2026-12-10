@@ -7,11 +7,15 @@ HBK Device Discovery is a desktop application that allows users to scan, discove
 ## Installation
 
 1. Go to [Releases](https://github.com/HBM/electron-scan/releases) on GitHub
-2. Download the appropriate installation package:
-   - Windows: `HBK_Device_Discovery_Installer.exe`
-   - macOS: `HBK.Device.Discovery-darwin-arm64-[version].zip`
-   - Linux: `hbk-device-scanner_[version]_amd64.deb`
-3. In Windows, run the installer and follow the instructions. You'll need admin privileges.
+2. Download the installer for your platform:
+   - Windows: `HBK-Device-Discovery-Setup-[version].exe`
+   - macOS: `HBK-Device-Discovery-[version]-mac-[arch].zip`
+   - Linux: `HBK-Device-Discovery-[version]-linux-[arch].deb`
+3. Run the installer. On Windows a setup wizard lets you choose the installation folder; the app installs per user by default and does not need administrator rights.
+
+### Upgrading from an earlier version
+
+Earlier Windows releases used a different installer, which installed the app for all users. Uninstall the old version via **Settings > Apps** before installing the new one, otherwise both stay installed side by side.
 
 ## Basic Usage
 
@@ -30,11 +34,30 @@ HBK Device Discovery is a desktop application that allows users to scan, discove
 
 DCP scanning might be integrated into the app in the future.
 
+## Development
 
+```bash
+npm install
+npm run dev        # watch build + Electron
+npm test           # unit tests
+npm run ci         # eslint, prettier, stylelint, type-check
+```
 
+## Building installers
 
+Installers are built with [electron-builder](https://www.electron.build/) (configuration in the `build` section of `package.json`). Output goes to `out/make`.
 
-   
+| Command | Result |
+| --- | --- |
+| `npm run make:win` | Windows NSIS installer (`.exe`) |
+| `npm run make:linux` | Linux `.deb` |
+| `npm run make:mac` | macOS `.zip` |
+| `npm run publish` | Build and upload to a GitHub prerelease (needs `GH_TOKEN`) |
+
+Releases are created by the **Release app** GitHub Actions workflow (runs when a release is published; the version comes from the release tag), which builds on Windows, macOS and Linux runners.
+
+The workflow signs the Windows build with a certificate held in Azure Key Vault, using the repository secrets `AZURE_KEY_VAULT_URL`, `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_LEGAL_ENTITY`. Local builds without these variables are left unsigned. The macOS and Linux builds are not signed.
+
 ---
 
 © 2025 Hottinger Brüel & Kjær GmbH. All rights reserved.
